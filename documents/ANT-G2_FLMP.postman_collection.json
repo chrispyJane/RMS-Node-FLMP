@@ -1,0 +1,2585 @@
+{
+	"info": {
+		"_postman_id": "6fbc63d3-11c9-4a45-b188-5f564340ee9f",
+		"name": "ANT-G2_FLMP",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38882731"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "fullName",
+									"value": "sophak",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "sophak@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Sophak@123",
+									"type": "text"
+								},
+								{
+									"key": "confirmPassword",
+									"value": "Sophak@123",
+									"type": "text"
+								},
+								{
+									"key": "role",
+									"value": "2",
+									"description": "1 client ,  2 freelancer",
+									"type": "text"
+								},
+								{
+									"key": "company_name",
+									"value": "",
+									"description": "required for role 1",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "location",
+									"value": "",
+									"description": "required for role 1",
+									"type": "text",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "client1@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "User@1234",
+									"type": "text"
+								},
+								{
+									"key": "rememberMe",
+									"value": "true",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "antadmin.flmpgen2@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "Admin@!!123",
+									"type": "text"
+								},
+								{
+									"key": "rememberMe",
+									"value": "true",
+									"description": "true:30days, false : 1day",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "sophak1@gmail.com",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/forget-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"forget-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify OTP",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/verify-otp",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"verify-otp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "sophak1@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "otp",
+									"value": "222222",
+									"type": "text"
+								},
+								{
+									"key": "newPassword",
+									"value": "Sophak@123",
+									"type": "text"
+								},
+								{
+									"key": "confirmNewPassword",
+									"value": "Sophak@123",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/reset-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get me",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{host_url}}/auth/me",
+							"host": [
+								"{{host_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Logout",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Profile",
+					"item": [
+						{
+							"name": "Skill",
+							"item": [
+								{
+									"name": "Get all skills",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{token}}",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": []
+										},
+										"url": {
+											"raw": "{{base_url}}/skill?search=&sort_by=name&page=1&per_page&order=ASC",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"skill"
+											],
+											"query": [
+												{
+													"key": "search",
+													"value": ""
+												},
+												{
+													"key": "sort_by",
+													"value": "name",
+													"description": "name, created_at"
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "per_page",
+													"value": null
+												},
+												{
+													"key": "order",
+													"value": "ASC",
+													"description": "ASC DESC"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Create own skill",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{token}}",
+												"description": "freelancer token",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "formdata",
+											"formdata": [
+												{
+													"key": "skill_id",
+													"value": "12",
+													"type": "text"
+												}
+											]
+										},
+										"url": {
+											"raw": "{{base_url}}/skill/own",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"skill",
+												"own"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete Own skill",
+									"request": {
+										"method": "DELETE",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{token}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{base_url}}/skill/own/:id",
+											"host": [
+												"{{base_url}}"
+											],
+											"path": [
+												"skill",
+												"own",
+												":id"
+											],
+											"variable": [
+												{
+													"key": "id",
+													"value": "1",
+													"description": "own skill id"
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Update own password",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "old_pass",
+											"value": "User@123",
+											"type": "text"
+										},
+										{
+											"key": "new_pass",
+											"value": "User@1234",
+											"type": "text"
+										},
+										{
+											"key": "confirm_pass",
+											"value": "User@1234",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/profile/pass",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"pass"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update own info",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "full_name",
+											"value": "sophak muni",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "client1@gmail.com",
+											"type": "text"
+										},
+										{
+											"key": "company_name",
+											"value": "amazon market",
+											"description": "client",
+											"type": "text"
+										},
+										{
+											"key": "location",
+											"value": "Phnom Penh",
+											"description": "client",
+											"type": "text"
+										},
+										{
+											"key": "phone",
+											"value": "",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "portfolio_link",
+											"value": "",
+											"description": "for freelancer",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/profile/info",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"info"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update own profile image",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "avatar",
+											"type": "file",
+											"src": "/C:/Users/ASUS/OneDrive/Pictures/logo/COFFEE1-01.png"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/profile/avatar",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete own profile image",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/profile/avatar",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete own account",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "current_pass",
+											"value": "User@123",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/profile/delete-acc",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"delete-acc"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Profile Detail by Id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/profile/detail/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"profile",
+										"detail",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "14"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Get Summary Data for admin",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/summary/admin",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summary",
+								"admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get summary data for freelancer",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/summary/freelancer",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summary",
+								"freelancer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Summary data for client",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client token",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/summary/client",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summary",
+								"client"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get client work History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client/admin token",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/summary/client/:id/work-history",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"summary",
+								"client",
+								":id",
+								"work-history"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2",
+									"description": "user_id"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "User Management",
+					"item": [
+						{
+							"name": "Get all Users",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/user?search=&role=3&sort_by=full_name&order=DESC&page=1&per_page",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"user"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": ""
+										},
+										{
+											"key": "role",
+											"value": "3",
+											"description": "1: Client, 2: Freelancer, 3: Admin"
+										},
+										{
+											"key": "sort_by",
+											"value": "full_name",
+											"description": "full_name / created_at"
+										},
+										{
+											"key": "order",
+											"value": "DESC",
+											"description": "ASC / DESC"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "per_page",
+											"value": null
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove User",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/user/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"user",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "13"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User Detail by id",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/user/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"user",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Freelancer Skill Management",
+					"item": [
+						{
+							"name": "Get all skills",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/skill?search=&page=1&per_page=10&sort_by=created_at&order=ASC",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"skill"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": ""
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "per_page",
+											"value": "10"
+										},
+										{
+											"key": "sort_by",
+											"value": "created_at",
+											"description": "created_at/name"
+										},
+										{
+											"key": "order",
+											"value": "ASC",
+											"description": "ASC/DESC"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get detail skill by id",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": []
+								},
+								"url": {
+									"raw": "{{base_url}}/skill/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"skill",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create skill",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "name",
+											"value": "Dart programming",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/skill",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"skill"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Skill",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/skill/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"skill",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "4"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Skill",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "name",
+											"value": "economic",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/skill/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"skill",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Category Management",
+					"item": [
+						{
+							"name": "Get all categories",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/category?search=&page=1&per_page=10&sort_by=created_at&order=DESC",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"category"
+									],
+									"query": [
+										{
+											"key": "search",
+											"value": ""
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "per_page",
+											"value": "10"
+										},
+										{
+											"key": "sort_by",
+											"value": "created_at",
+											"description": "name/created_at"
+										},
+										{
+											"key": "order",
+											"value": "DESC",
+											"description": "ASC/DESC"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get detail category by id",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/category/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"category",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "3"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Create category",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "name",
+											"value": "barista",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/category",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"category"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete category",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/category/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"category",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update category",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "name",
+											"value": "designer",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{base_url}}/category/:id",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"category",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Service",
+			"item": [
+				{
+					"name": "Get all service",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service/?search&sort_by=created_at&order=ASC&per_page=&page&category=[1,2,4]&price_min=0&price_max=4000&created_by",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": null
+								},
+								{
+									"key": "sort_by",
+									"value": "created_at",
+									"description": "created_at , title"
+								},
+								{
+									"key": "order",
+									"value": "ASC",
+									"description": "ASC , DESC"
+								},
+								{
+									"key": "per_page",
+									"value": ""
+								},
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "category",
+									"value": "[1,2,4]",
+									"description": "[1,2,3]"
+								},
+								{
+									"key": "price_min",
+									"value": "0"
+								},
+								{
+									"key": "price_max",
+									"value": "4000"
+								},
+								{
+									"key": "created_by",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get service detail by id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create new service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer_token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"hello\",\r\n    \"description\": \"Updated description\",\r\n    \"price_min\": 500,\r\n    \"price_max\": 1000,\r\n    \"category\":[4,2] \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/service",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Service",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"bye\",\r\n    \"description\": \"Updated description\",\r\n    \"price_min\": 200,\r\n    \"price_max\": 300,\r\n    \"category\":[3,4] \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/service/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Service post",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer token",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service Thumbnail",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": "/C:/Users/ASUS/OneDrive/Pictures/logo/Ant logo.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/service/:id/thumbnail",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								":id",
+								"thumbnail"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Service Thumbnail",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/service/:id/thumbnail",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"service",
+								":id",
+								"thumbnail"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Job",
+			"item": [
+				{
+					"name": "Get all Jobs",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/?search&sort_by=title&order=DESC&per_page=&page&category=&budget_min=0&budget_max=4000&created_by=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								""
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": null,
+									"description": "search by title"
+								},
+								{
+									"key": "sort_by",
+									"value": "title",
+									"description": "title / created_by"
+								},
+								{
+									"key": "order",
+									"value": "DESC",
+									"description": "ASC / DESC"
+								},
+								{
+									"key": "per_page",
+									"value": ""
+								},
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "category",
+									"value": "",
+									"description": "[1,2,4]"
+								},
+								{
+									"key": "budget_min",
+									"value": "0"
+								},
+								{
+									"key": "budget_max",
+									"value": "4000"
+								},
+								{
+									"key": "status",
+									"value": "3",
+									"description": "1:open, 2:hired , 3 : completed",
+									"disabled": true
+								},
+								{
+									"key": "tag",
+									"value": "1",
+									"description": "1: normal, 2: urgent",
+									"disabled": true
+								},
+								{
+									"key": "created_by",
+									"value": "2",
+									"description": "user_id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get job detail by job id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "6",
+									"description": "job id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Job",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"bye\",\r\n    \"description\": \"Updated description\",\r\n    \"budget\": 200,\r\n    \"deadline\": \"2022-02-20\",\r\n    \"tag\": 1, //1: normal, 2: urgent\r\n    \"category\":[1,2] \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/job",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit Job",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"hello\",\r\n    \"description\": \"Updated description\",\r\n    \"budget\": 3200,\r\n    \"deadline\": \"2022-02-20\",\r\n    \"tag\": 1, //1: normal, 2: urgent\r\n    \"category\":[2,3] \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/job/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "8",
+									"description": "job id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Edit job status",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "status",
+									"value": "open",
+									"description": "open,hired,completed",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/job/:id/status",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id",
+								"status"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete job",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Job Thumbnail",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "thumbnail",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/job/:id/thumbnail",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id",
+								"thumbnail"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "8"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Job Thumbnail",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/:id/thumbnail",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id",
+								"thumbnail"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Application",
+			"item": [
+				{
+					"name": "Request to Job Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "message",
+									"value": "Hello i want to apply for this job",
+									"type": "text"
+								},
+								{
+									"key": "attachment",
+									"type": "file",
+									"src": "/C:/Users/ASUS/OneDrive/Pictures/logo/Number.pdf"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/job/:id/application",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id",
+								"application"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all own application",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/job/application/own?order=DESC&page=&per_page=&search=&status=approved&sort =",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								"application",
+								"own"
+							],
+							"query": [
+								{
+									"key": "order",
+									"value": "DESC",
+									"description": "ASC / DESC"
+								},
+								{
+									"key": "page",
+									"value": ""
+								},
+								{
+									"key": "per_page",
+									"value": ""
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "by job title"
+								},
+								{
+									"key": "status",
+									"value": "approved",
+									"description": "pending,approved,rejected"
+								},
+								{
+									"key": "sort ",
+									"value": "",
+									"description": "created_at"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all application By Job Id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client token",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/:id/application?search&sort&order&page&per_page&status=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								":id",
+								"application"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": null,
+									"description": "applicant_name"
+								},
+								{
+									"key": "sort",
+									"value": null,
+									"description": "status/created_by"
+								},
+								{
+									"key": "order",
+									"value": null,
+									"description": "ASC/DESC"
+								},
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "per_page",
+									"value": null
+								},
+								{
+									"key": "status",
+									"value": "",
+									"description": "pending/approved/rejected"
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Detail application by Id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/application/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								"application",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Approved application",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/approve-application/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								"approve-application",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reject Application",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/job/reject-application/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"job",
+								"reject-application",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "7"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notification",
+			"item": [
+				{
+					"name": "Get all notifications",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/notification?page&per_page=&sort=created_at&order=DESC&read=",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "per_page",
+									"value": ""
+								},
+								{
+									"key": "sort",
+									"value": "created_at",
+									"description": "created_at"
+								},
+								{
+									"key": "order",
+									"value": "DESC",
+									"description": "ASC/DESC"
+								},
+								{
+									"key": "read",
+									"value": "",
+									"description": "true/false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get notification by id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/notification/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete notification",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/notification/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mark as Read",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/notification/:id/mark-read",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification",
+								":id",
+								"mark-read"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mark all as Read",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{base_url}}/notification/mark-all-read",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification",
+								"mark-all-read"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mark as Unread",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/notification/:id/mark-unread",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"notification",
+								":id",
+								"mark-unread"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Review",
+			"item": [
+				{
+					"name": "Create a Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client token",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "job_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "freelancer_id",
+									"value": "3",
+									"description": "user_id",
+									"type": "text"
+								},
+								{
+									"key": "rating",
+									"value": "5",
+									"description": "1-5",
+									"type": "text"
+								},
+								{
+									"key": "comment",
+									"value": "good",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/review",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"review"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all Own Review by Client",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "freelancer_token",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/review/own?page&per_page",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"review",
+								"own"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null
+								},
+								{
+									"key": "per_page",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all reviews by freelancer id",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/review/freelancer/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"review",
+								"freelancer",
+								":id"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": null,
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "3",
+									"description": "user id"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get all own review on freelancer",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "client user",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/review/my-review",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"review",
+								"my-review"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": null,
+									"disabled": true
+								},
+								{
+									"key": "per_page",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
